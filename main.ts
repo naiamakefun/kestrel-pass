@@ -38,17 +38,61 @@ const caps: DossierCaps = {
   game_max_bytes: 50331648,
   game_path_max_bytes: 1000,
 };
+let dossierBytes = 0;
 try {
-  writeFileSync(
-    join(out, 'dossier.json'),
-    buildDossier(out, caps),
-  );
+  const dossier = buildDossier(out, caps);
+  writeFileSync(join(out, 'dossier.json'), dossier);
+  dossierBytes = Buffer.byteLength(dossier);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
   // grader keeps a run's output from you, so a local run (above) is where you read this before you submit.
   console.error(refusalReport(out, 'game', caps, err));
   process.exitCode = 1;
+}
+// A local run is the only look an entrant gets at what the grader was handed: say what went in, and how much of each
+// cap it used. Nothing here is timed or random, so two runs on one tree print the same lines as they write the same bytes.
+if (process.exitCode !== 1) for (const line of packageSummary(out, caps, dossierBytes)) console.log(line);
+
+// ---- what main.ts hands in, in one paragraph ---- 
+
+/**
+ * The packaged entry in three lines: game/ and screenshots/ as copied to `dir`, each with its file count and bytes
+ * against the cap that refuses it, then dossier.json against the gate's size. Reads only listings and file sizes.
+ */
+function packageSummary(dir: string, caps: DossierCaps, dossierBytes: number): string[] {
+  const n = (v: number): string => v.toLocaleString('en-US');
+  const walk = (root: 'game' | 'screenshots'): { files: number; bytes: number; largest: { name: string; bytes: number } } => {
+    const total = { files: 0, bytes: 0, largest: { name: '', bytes: 0 } };
+    const stack = [''];
+    while (stack.length > 0) {
+      const rel = stack.pop()!;
+      let listing;
+      try {
+        listing = readdirSync(join(dir, root, rel), { withFileTypes: true });
+      } catch {
+        continue;
+      }
+      for (const entry of listing) {
+        const path = rel === '' ? entry.name : `${rel}/${entry.name}`;
+        const st = lstatSync(join(dir, root, path));
+        if (st.isDirectory()) stack.push(path);
+        else if (st.isFile()) {
+          total.files += 1;
+          total.bytes += st.size;
+          if (st.size > total.largest.bytes) total.largest = { name: path, bytes: st.size };
+        }
+      }
+    }
+    return total;
+  };
+  const game = walk('game');
+  const shots = walk('screenshots');
+  return [
+    `main.ts: game/ ${n(game.files)} files, ${n(game.bytes)} bytes (cap ${n(caps.game_max_files ?? 0)} files, ${n(caps.game_max_bytes ?? 0)} bytes), largest ${game.largest.name} at ${n(game.largest.bytes)} bytes`,
+    `main.ts: screenshots/ ${n(shots.files)} images, ${n(shots.bytes)} bytes, largest ${shots.largest.name} at ${n(shots.largest.bytes)} bytes (cap ${n(caps.screenshots?.max ?? 0)} at ${n(caps.screenshots?.max_bytes ?? 0)} bytes each)`,
+    `main.ts: dossier.json ${n(dossierBytes)} bytes, the judge's summary of the above`,
+  ];
 }
 
 // ---- dossier refusals: this block is the same in every make.fun game and app kit's main.ts ----
