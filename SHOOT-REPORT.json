@@ -1,0 +1,100 @@
+[
+ {
+  "name": "1-cover.jpg",
+  "query": "?shot=cover&seed=1",
+  "bytes": 128756,
+  "under256k": true,
+  "viewport": "1280x720",
+  "mode": "fly",
+  "camera": "chase",
+  "simT": 74,
+  "canvasCss": "1280x720",
+  "canvasBacking": "1280x720",
+  "aircraft": {
+   "ias": 130,
+   "altFt": 1792,
+   "heading": 328,
+   "gear": 0,
+   "crashed": false
+  },
+  "pixels": {
+   "min": 13,
+   "max": 251,
+   "mean": 91,
+   "n": 9502
+  },
+  "problems": []
+ },
+ {
+  "name": "2-gates.jpg",
+  "query": "?shot=gate&seed=1",
+  "bytes": 104003,
+  "under256k": true,
+  "viewport": "1280x720",
+  "mode": "fly",
+  "camera": "cockpit",
+  "simT": 96,
+  "canvasCss": "1280x720",
+  "canvasBacking": "1280x720",
+  "aircraft": {
+   "ias": 124,
+   "altFt": 2007,
+   "heading": 327,
+   "gear": 0,
+   "crashed": false
+  },
+  "pixels": {
+   "min": 13,
+   "max": 242,
+   "mean": 55,
+   "n": 9502
+  },
+  "problems": []
+ },
+ {
+  "name": "3-final.jpg",
+  "query": "?shot=approach&seed=1",
+  "bytes": 146035,
+  "under256k": true,
+  "viewport": "1280x720",
+  "mode": "fly",
+  "camera": "chase",
+  "simT": 188,
+  "canvasCss": "1280x720",
+  "canvasBacking": "1280x720",
+  "aircraft": {
+   "ias": 85,
+   "altFt": 247,
+   "heading": 0,
+   "gear": 1,
+   "crashed": false
+  },
+  "pixels": {
+   "min": 13,
+   "max": 251,
+   "mean": 92,
+   "n": 9502
+  },
+  "problems": []
+ },
+ {
+  "name": "4-roster.jpg",
+  "query": "?shot=roster&seed=1",
+  "bytes": 77539,
+  "under256k": true,
+  "viewport": "1280x720",
+  "mode": "title",
+  "camera": "chase",
+  "simT": 0,
+  "canvasCss": "1280x720",
+  "canvasBacking": "1280x720",
+  "aircraft": null,
+  "pixels": {
+   "min": 29,
+   "max": 246,
+   "mean": 45,
+   "n": 9502
+  },
+  "problems": []
+ }
+]

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel Pass — a mountain courier</title>
+<meta name="description" content="A three-sortie mountain courier flight game: thread the gates, put the cargo on the marker, get home.">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #0d1219;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  #field {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    cursor: crosshair;
+    touch-action: none;
+  }
+  #boot {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #cfe0ee;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  #boot.hide { opacity: 0; }
+</style>
+</head>
+<body>
+<canvas id="field" aria-label="Kestrel Pass, a flight game. Fly the sortie with the keyboard."></canvas>
+<div id="boot">BUILDING THE VALLEY…</div>
+<script type="module">
+  import './src/main.js';
+  // The first frame is on screen by the time the module has run; drop the boot line.
+  requestAnimationFrame(() => document.getElementById('boot').classList.add('hide'));
+</script>
+</body>
+</html>
